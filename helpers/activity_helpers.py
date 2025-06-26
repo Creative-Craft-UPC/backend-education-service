@@ -1,5 +1,3 @@
-
-
 async def activity_helper(activity: dict) -> dict:
     return{
         "id": str(activity["_id"]),

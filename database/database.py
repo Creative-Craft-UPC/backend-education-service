@@ -13,6 +13,7 @@ database = client.CreativeCraftDB
 
 activity_collection = database.get_collection("activities")
 exercice_collection = database.get_collection("exercices")
+image_data_collection = database.get_collection("image_data")
 
 async def test_connection():
     try:
