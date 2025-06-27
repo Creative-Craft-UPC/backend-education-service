@@ -12,14 +12,14 @@ router = APIRouter()
 async def create_exercice(exercice: ExercicesSchema):
     result = await exercice_collection.insert_one(exercice.dict())
     saved = await exercice_collection.find_one({"_id": result.inserted_id})
-    return exercice_helper(saved)
+    return await exercice_helper(saved)
 
 #GET
 @router.get("/", response_model=list[ExercicesResponse])
 async def get_exercices():
     exercices = []
     async for ex in exercice_collection.find():
-        exercices.append(exercice_helper(ex))
+        exercices.append( await exercice_helper(ex))
     return exercices
 
 #GET BY ID
@@ -30,7 +30,7 @@ async def get_exercice(id: str):
     ex = await exercice_collection.find_one({"_id": ObjectId(id)})
     if not ex:
         raise HTTPException(status_code=404, detail="Ejercicio no encontrado")
-    return exercice_helper(ex)
+    return await exercice_helper(ex)
 
 
 #PUT
@@ -44,7 +44,7 @@ async def update_exercice(id: str, data: ExercicesSchema):
     if update_result.modified_count == 0:
         raise HTTPException(status_code=404, detail="Ejercicio no encontrado o sin cambios")
     updated = await exercice_collection.find_one({"_id": ObjectId(id)})
-    return exercice_helper(updated)
+    return await exercice_helper(updated)
 
 #DELETE
 @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)

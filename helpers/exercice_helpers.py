@@ -1,4 +1,4 @@
-def exercice_helper(exercice: dict) -> dict:
+async def exercice_helper(exercice: dict) -> dict:
     return{
         "id": str(exercice["_id"]),
         "audio": exercice.get("audio"),
