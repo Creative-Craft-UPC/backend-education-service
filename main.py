@@ -3,7 +3,7 @@ from fastapi import FastAPI
 import uvicorn
 from routes import activity_routes, exercice_routes, image_data_routes
 from database.database import test_connection
-
+from fastapi.middleware.cors import CORSMiddleware
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -14,6 +14,14 @@ async def lifespan(app: FastAPI):
     print("Cerrando la aplicación...")
 
 app = FastAPI(lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # O usa el dominio de tu frontend
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 app.include_router(activity_routes.router, prefix="/activities", tags=["activities"])
 app.include_router(exercice_routes.router, prefix="/exercices", tags=["exercices"])
