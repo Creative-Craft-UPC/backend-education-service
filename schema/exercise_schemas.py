@@ -4,8 +4,8 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from schema.activity_base_schema import ActivityBase
 
-class ExercicesSchema(ActivityBase):
-    audio: Optional[str] = Field(..., example="audio_exercice_3781j3i190djd38.mp3")
+class ExercisesSchema(ActivityBase):
+    audio: Optional[str] = Field(..., example="audio_exercise_3781j3i190djd38.mp3")
     question: Optional[str] = Field(None, example="¿Cómo se siente el niño?")
     answer: str = Field(..., example="alegria")
     options: List[str] = Field(default_factory=list, example=["alegría", "tristeza", "temor"])
@@ -13,5 +13,5 @@ class ExercicesSchema(ActivityBase):
     principal_image: Optional[str] = Field(None, example="main_image.png")
 
 
-class ExercicesResponse(ExercicesSchema):
+class ExercisesResponse(ExercisesSchema):
     id: str = Field(..., example="665f1b0c543ed91f9a1d0ef9")
