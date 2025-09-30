@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, status
 from bson import ObjectId
 
-from database.database import activity_collection, exercice_collection
+from database.database import activity_collection, exercise_collection
 from schema.activity_schemas import ActivitySchema, ActivityResponse
 from helpers.activity_helpers import activity_helper
 
