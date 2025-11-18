@@ -1,5 +1,6 @@
 from typing import Literal
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
+from auth.internal_dep import get_internal_principal
 from database.database import image_data_collection
 from helpers.image_data_helper import image_data_helper
 from schema.image_data_schema import ImageDataResponse, ImageDataSchema
@@ -19,7 +20,7 @@ async def create_images_data(images_data_list: list[ImageDataSchema]):
     return inserted_docs
 
 
-@router.get("/{type}/concept/{concept}", response_model=ImageDataResponse)
+@router.get("/{type}/concept/{concept}", response_model=ImageDataResponse, principal=Depends(get_internal_principal))
 async def get_image_data_by_type_and_concept(
     type: Literal["real", "animada", "pictograma"], 
     concept: Literal[
