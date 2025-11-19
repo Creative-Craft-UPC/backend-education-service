@@ -20,13 +20,13 @@ async def create_images_data(images_data_list: list[ImageDataSchema]):
     return inserted_docs
 
 
-@router.get("/{type}/concept/{concept}", response_model=ImageDataResponse, principal=Depends(get_internal_principal))
+@router.get("/{type}/concept/{concept}", response_model=ImageDataResponse)
 async def get_image_data_by_type_and_concept(
     type: Literal["real", "animada", "pictograma"], 
     concept: Literal[
         "alegria", "tristeza", "asco", "miedo", "enojo", "sorpresa",
         "decir_hola", "decir_adios", "decir_gracias", "decir_muy_bien",
-        "pedir_permiso", "pedir_ayuda"]
+        "pedir_permiso", "pedir_ayuda"], principal=Depends(get_internal_principal)
                                              ):
     pipeline = [
         {"$match": {"type": type, "concept": concept}},
